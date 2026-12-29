@@ -1,0 +1,31 @@
+# Folder paths (change data_dir later to point at your large dataset folder)
+data_dir: "videos"
+output_dir: "outputs"
+
+# Stage 1a: Fast local edge detector (YOLO11-pose + YOLO11 bags + ByteTrack)
+detector:
+  pose_model: "yolo11n-pose.pt"
+  object_model: "yolo11n.pt"
+  person_conf: 0.25
+  object_conf: 0.20
+  object_every_n_frames: 3
+  imgsz: 512
+
+# Stage 1b: Person-relative motion rules
+rules:
+  shelf_reach_ratio_threshold: 1.20
+  min_dwell_frames: 8
+  fused_threshold: 0.50
+
+# Stage 2: Pluggable verifier ("clip" | "gemini" | "cosmos")
+verifier:
+  backend: "clip"
+  clip_model: "openai/clip-vit-base-patch32"
+  sample_interval_sec: 0.40
+  gemini_model: "gemini-2.5-flash"
+  cosmos_endpoint: ""
+
+# Camera health gate (checks blur/darkness before running AI)
+health:
+  min_sharpness: 100.0
+  min_brightness: 40.0

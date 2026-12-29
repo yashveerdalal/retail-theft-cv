@@ -1,0 +1,9 @@
+clip_id,label
+not_shoplifting1,0
+not_shoplifting2,0
+not_shoplifting3,0
+not_shoplifting4,0
+shoplifting1,1
+shoplifting2,1
+shoplifting3,1
+shoplifting4,1

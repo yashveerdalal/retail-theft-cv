@@ -1,0 +1,8 @@
+opencv-python
+numpy
+pyyaml
+ultralytics
+torch
+transformers
+pillow
+
